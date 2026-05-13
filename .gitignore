@@ -1,0 +1,66 @@
+# Java/Maven/IntelliJ/VSCode/NetBeans
+# Build output
+/target/
+
+# Logs
+logs/
+*.log
+*.tmp
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*.bak
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Test reports
+surefire-reports/
+
+# Local config
+*.local
+*.env
+
+# Mac/Linux
+*~
+
+# Windows
+*.exe
+*.dll
+
+
+# Database
+*.db
+
+# Other
+*.class
+*.jar
+*.war
+*.ear
+
+# Ignore generated sources
+/target/generated-sources/
+/target/generated-test-sources/
+
+# Ignore coverage
+/target/site/
+/target/jacoco.exec
+/target/jacoco*
+
+# Ignore user docs
+*.docx
+*.xlsx
+*.pdf

@@ -1,0 +1,236 @@
+/* ═══════════════════════════════════════════════════════════════
+   Modern Home Appliances UI  —  Material Design Inspired
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Root ─────────────────────────────────────────────────────── */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #ECEFF1;
+}
+
+/* ── Table ────────────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+    -fx-table-cell-border-color: #F5F5F5;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #283593;
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: #283593;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 42px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 0 8;
+}
+
+.table-view .table-row-cell {
+    -fx-cell-size: 38px;
+    -fx-border-color: transparent transparent #F0F0F0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #FAFBFF;
+}
+
+.table-view .table-row-cell:even {
+    -fx-background-color: white;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #E8EEFF;
+}
+
+.table-view .table-cell {
+    -fx-padding: 0 8;
+    -fx-text-fill: #37474F;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ── Summary panel (dark sidebar) ─────────────────────────────── */
+.summary-panel {
+    -fx-background-color: #1E2757;
+    -fx-border-color: #151D45;
+    -fx-border-width: 0 1 0 0;
+}
+
+.summary-panel .separator .line {
+    -fx-border-color: rgba(255,255,255,0.18);
+    -fx-border-width: 0 0 1 0;
+}
+
+.home-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #FFFFFF;
+    -fx-padding: 6 10 6 10;
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255,255,255,0.28);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.32), 8, 0.2, 0, 1);
+}
+
+.summary-panel .progress-bar .track {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}
+
+.summary-panel .progress-bar .bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-padding: 6;
+}
+
+/* ── Power bar colors ──────────────────────────────────────────── */
+.power-bar .bar {
+    -fx-background-color: linear-gradient(to right, #1DE9B6, #00E676);
+}
+
+.power-bar-warn .bar {
+    -fx-background-color: linear-gradient(to right, #FFCA28, #FFB300);
+}
+
+.power-bar-critical .bar {
+    -fx-background-color: linear-gradient(to right, #EF5350, #E53935);
+}
+
+/* ── Status bar ───────────────────────────────────────────────── */
+.status-bar {
+    -fx-background-color: #F5F5F5;
+    -fx-padding: 5 12;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1 0 0 0;
+    -fx-font-size: 11px;
+    -fx-text-fill: #757575;
+}
+
+/* ── Filter bar ───────────────────────────────────────────────── */
+.filter-bar {
+    -fx-background-color: white;
+    -fx-padding: 8 12;
+    -fx-spacing: 8;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* ── Dialogs ──────────────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #283593;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-padding: 6 20;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* ── Text fields & ComboBoxes ─────────────────────────────────── */
+.text-field,
+.combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #CFD8DC;
+    -fx-border-width: 1.5;
+    -fx-padding: 5 10;
+    -fx-background-color: white;
+}
+
+.text-field:focused,
+.combo-box:showing {
+    -fx-border-color: #3949AB;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(57,73,171,0.2), 6, 0, 0, 0);
+}
+
+/* ── Labels ───────────────────────────────────────────────────── */
+.label {
+    -fx-text-fill: #263238;
+}
+
+/* ── Section headers ──────────────────────────────────────────── */
+.section-header {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A237E;
+}
+
+/* ── Scroll bars ──────────────────────────────────────────────── */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #F0F0F0;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #BDBDBD;
+    -fx-background-radius: 4;
+    -fx-background-insets: 2;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #9E9E9E;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ── CheckBox ─────────────────────────────────────────────────── */
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #90A4AE;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #3949AB;
+    -fx-border-color: #3949AB;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
