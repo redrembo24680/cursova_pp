@@ -305,6 +305,34 @@ class ApartmentServiceTest {
         assertEquals(0.0, analysisService.getTotalActiveConsumptionWatts(), 0.001);
     }
 
+    @Test
+    void modify_pluggedInExceedsLimit_savedUnplugged() {
+        KitchenAppliance ka = kettle("Чайник", 2000, false);
+        service.register(ka);
+        KitchenAppliance updated = kettle("Чайник", 4000, true);
+        updated.setId(ka.getId());
+        service.modify(ka, updated);
+        assertFalse(updated.isPluggedIn());
+        assertEquals(0.0, analysisService.getTotalActiveConsumptionWatts(), 0.001);
+    }
+
+    @Test
+    void constructor_recalculatesActiveLoadFromRepository() {
+        KitchenAppliance ka = kettle("Чайник", 2000, true);
+        repository.persist(ka);
+        ApartmentService newService = new ApartmentService(repository, configRepository);
+        assertEquals(2000.0, newService.getApartment().getCurrentPowerWatts(), 0.001);
+    }
+
+    @Test
+    void listAll_returnsAllAppliances() {
+        KitchenAppliance ka = kettle("A", 100, false);
+        service.register(ka);
+        List<Appliance> list = service.listAll();
+        assertEquals(1, list.size());
+        assertEquals(ka, list.get(0));
+    }
+
     // ── getApartment / saveConfiguration ──────────────────────────────────────
 
     @Test

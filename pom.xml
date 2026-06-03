@@ -57,6 +57,16 @@
             <artifactId>javax.mail</artifactId>
             <version>1.6.2</version>
         </dependency>
+        <dependency>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>javax.activation</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j-impl</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
 
         <!-- JUnit 5 -->
         <dependency>
@@ -127,6 +137,9 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>ua.lpnu.homeappliances.App</mainClass>
+                    <jvmArgs>
+                        <jvmArg>--add-reads=org.apache.logging.log4j.core=java.mail</jvmArg>
+                    </jvmArgs>
                 </configuration>
             </plugin>
 
@@ -139,7 +152,7 @@
                     <!-- Run tests on the classpath rather than module-path to avoid
                          JPMS class-loading issues with the named module. -->
                     <useModulePath>false</useModulePath>
-                    <argLine>@{argLine}</argLine>
+                    <argLine>-javaagent:${settings.localRepository}/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=target/jacoco.exec,includes=ua.lpnu.homeappliances.*,excludes=ua/lpnu/homeappliances/ui/**:ua/lpnu/homeappliances/App.class:ua/lpnu/homeappliances/dao/DatabaseManager.class</argLine>
                 </configuration>
             </plugin>
 
@@ -158,20 +171,11 @@
                         <exclude>ua/lpnu/homeappliances/App.class</exclude>
                         <exclude>ua/lpnu/homeappliances/dao/DatabaseManager.class</exclude>
                     </excludes>
+                    <!-- Use relative paths to avoid issues with Cyrillic characters in project path on Windows -->
+                    <destFile>target/jacoco.exec</destFile>
+                    <dataFile>target/jacoco.exec</dataFile>
                 </configuration>
                 <executions>
-                    <execution>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                        <configuration>
-                            <!-- Restrict instrumentation to our own packages only,
-                                 preventing JaCoCo from trying to instrument JDK internal classes on JDK 21+. -->
-                            <includes>
-                                <include>ua.lpnu.homeappliances.*</include>
-                            </includes>
-                        </configuration>
-                    </execution>
                     <execution>
                         <id>report</id>
                         <phase>test</phase>

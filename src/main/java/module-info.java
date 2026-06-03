@@ -8,9 +8,12 @@ module ua.lpnu.homeappliances {
     requires transitive java.sql;
     requires java.mail;
 
-    opens ua.lpnu.homeappliances to javafx.fxml;
-    opens ua.lpnu.homeappliances.ui to javafx.fxml;
-    opens ua.lpnu.homeappliances.model to javafx.base;
+    opens ua.lpnu.homeappliances;
+    opens ua.lpnu.homeappliances.ui;
+    opens ua.lpnu.homeappliances.model;
+    opens ua.lpnu.homeappliances.service;
+    opens ua.lpnu.homeappliances.dao;
+    opens ua.lpnu.homeappliances.util;
 
     exports ua.lpnu.homeappliances;
     exports ua.lpnu.homeappliances.model;

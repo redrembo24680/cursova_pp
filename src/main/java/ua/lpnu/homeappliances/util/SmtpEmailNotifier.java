@@ -42,13 +42,22 @@ public class SmtpEmailNotifier {
     public static void sendCriticalAlert(String subject, String body) {
         if (SMTP_PASS.isEmpty()) {
             logger.warn("SMTP password not configured — skipping email alert for: {}", subject);
+            System.err.println("SMTP alert skipped: mail.smtp.password is not configured.");
             return;
         }
+
+        System.err.println("SMTP debug: sending critical alert to " + MAIL_TO + " via " + SMTP_HOST + ":" + SMTP_PORT);
+
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.starttls.required", "true");
+        props.put("mail.smtp.ssl.trust", SMTP_HOST);
         props.put("mail.smtp.host", SMTP_HOST);
         props.put("mail.smtp.port", SMTP_PORT);
+        props.put("mail.smtp.connectiontimeout", "10000");
+        props.put("mail.smtp.timeout", "10000");
+        props.put("mail.debug", "true");
 
         Session session = Session.getInstance(props, new Authenticator() {
             @Override
@@ -56,6 +65,7 @@ public class SmtpEmailNotifier {
                 return new PasswordAuthentication(SMTP_USER, SMTP_PASS);
             }
         });
+        session.setDebug(true);
 
         try {
             Message message = new MimeMessage(session);
@@ -66,6 +76,8 @@ public class SmtpEmailNotifier {
             Transport.send(message);
             logger.info("Critical alert email sent: {}", subject);
         } catch (MessagingException e) {
+            System.err.println("SMTP failure: " + e.getMessage());
+            e.printStackTrace(System.err);
             logger.error("Failed to send critical alert email: {}", subject, e);
         }
     }

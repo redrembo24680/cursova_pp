@@ -86,3 +86,16 @@ home_appliances/
 ## Логування
 - Всі дії: `logs/home-appliances.log`
 - Критичні: `logs/home-appliances-critical.log`
+- Помилки `ERROR` / `FATAL` тепер надсилаються на email, якщо налаштований SMTP
+
+### Налаштування email-повідомлень
+Запуск з SMTP-параметрами:
+```sh
+mvn -Dmail.smtp.host=smtp.gmail.com \
+    -Dmail.smtp.port=587 \
+    -Dmail.smtp.user=your@email.com \
+    -Dmail.smtp.password=yourpassword \
+    -Dmail.to=admin@email.com \
+    javafx:run
+```
+Якщо `mail.smtp.password` не заданий, надсилання email пропускається.

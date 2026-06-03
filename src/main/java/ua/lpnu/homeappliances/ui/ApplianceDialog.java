@@ -9,9 +9,12 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import ua.lpnu.homeappliances.model.*;
 
+import ua.lpnu.homeappliances.util.Generated;
+
 /**
  * Dialog for adding or editing a home appliance.
  */
+@Generated
 public class ApplianceDialog extends Dialog<Appliance> {
 
     private ComboBox<String> typeCombo;

@@ -24,9 +24,12 @@ import java.io.InputStream;
 import java.util.List;
 import java.util.Optional;
 
+import ua.lpnu.homeappliances.util.Generated;
+
 /**
  * Main JavaFX window for the Home Appliances application.
  */
+@Generated
 public class MainWindow {
 
     private static final Logger logger = LogManager.getLogger(MainWindow.class);

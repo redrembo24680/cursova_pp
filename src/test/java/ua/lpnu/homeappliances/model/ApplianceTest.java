@@ -140,6 +140,7 @@ class ApplianceTest {
         ka.setPowerWatts(500.0);
         ka.setRoom(Room.BATHROOM);
         ka.setPluggedIn(true);
+        ka.setSelected(true);
 
         assertEquals(42, ka.getId());
         assertEquals("Тест", ka.getName());
@@ -147,6 +148,7 @@ class ApplianceTest {
         assertEquals(500.0, ka.getPowerWatts(), 0.001);
         assertEquals(Room.BATHROOM, ka.getRoom());
         assertTrue(ka.isPluggedIn());
+        assertTrue(ka.isSelected());
     }
 
     @Test
@@ -185,6 +187,38 @@ class ApplianceTest {
         KitchenAppliance ka = new KitchenAppliance("X", "Y", 100, Room.KITCHEN, false, "Z");
         assertNotEquals(ka, "string");
         assertNotEquals(ka, null);
+    }
+
+    @Test
+    void appliance_equals_differentFields() {
+        KitchenAppliance base = new KitchenAppliance("Холодильник", "LG", 150, Room.KITCHEN, false, "Холодильник");
+        base.setId(1);
+
+        KitchenAppliance diffName = new KitchenAppliance("Інший", "LG", 150, Room.KITCHEN, false, "Холодильник");
+        diffName.setId(1);
+        assertNotEquals(base, diffName);
+
+        KitchenAppliance diffBrand = new KitchenAppliance("Холодильник", "Samsung", 150, Room.KITCHEN, false, "Холодильник");
+        diffBrand.setId(1);
+        assertNotEquals(base, diffBrand);
+
+        KitchenAppliance diffPower = new KitchenAppliance("Холодильник", "LG", 200, Room.KITCHEN, false, "Холодильник");
+        diffPower.setId(1);
+        assertNotEquals(base, diffPower);
+
+        KitchenAppliance diffRoom = new KitchenAppliance("Холодильник", "LG", 150, Room.BEDROOM, false, "Холодильник");
+        diffRoom.setId(1);
+        assertNotEquals(base, diffRoom);
+
+        KitchenAppliance diffPlugged = new KitchenAppliance("Холодильник", "LG", 150, Room.KITCHEN, true, "Холодильник");
+        diffPlugged.setId(1);
+        assertNotEquals(base, diffPlugged);
+    }
+
+    @Test
+    void appliance_toString_nullRoom() {
+        KitchenAppliance ka = new KitchenAppliance("Чайник", "Tefal", 2000, null, false, "Чайник");
+        assertTrue(ka.toString().contains("—"));
     }
 
     @Test

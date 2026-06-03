@@ -112,4 +112,9 @@ class ApartmentTest {
                 Room.KITCHEN, false, "Чайник");
         assertFalse(apartment.canPlugIn(kettle));  // 3000 + 600 > 3500
     }
+
+    @Test
+    void getCircuitBreaker_returnsInstance() {
+        assertNotNull(apartment.getCircuitBreaker());
+    }
 }

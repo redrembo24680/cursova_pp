@@ -225,4 +225,39 @@ class JdbcApplianceRepositoryTest {
             assertEquals(room, found.get().getRoom());
         }
     }
+
+    @Test
+    @Order(16)
+    void loadAll_unknownDiscriminator_throwsIllegalArgumentException() throws SQLException {
+        String sql = """
+                INSERT INTO appliance (
+                    discriminator, name, brand, power_watts, room, is_plugged_in
+                ) VALUES ('UnknownType', 'TestName', 'TestBrand', 100.0, 'KITCHEN', 0)
+                """;
+        connection.createStatement().execute(sql);
+        assertThrows(IllegalArgumentException.class, () -> repository.loadAll());
+    }
+
+    @Test
+    @Order(17)
+    void repository_onSQLException_handlesGracefully() throws SQLException {
+        Connection badConnection = (Connection) java.lang.reflect.Proxy.newProxyInstance(
+            Connection.class.getClassLoader(),
+            new Class<?>[]{Connection.class},
+            (proxy, method, args) -> {
+                throw new SQLException("Mock DB error");
+            }
+        );
+
+        JdbcApplianceRepository badRepo = new JdbcApplianceRepository(badConnection);
+        KitchenAppliance ka = new KitchenAppliance("X", "Y", 100, Room.KITCHEN, false, "Z");
+        ka.setId(1);
+
+        assertEquals(-1, badRepo.persist(ka));
+        assertTrue(badRepo.findById(1).isEmpty());
+        assertTrue(badRepo.loadAll().isEmpty());
+        assertDoesNotThrow(() -> badRepo.modify(ka));
+        assertDoesNotThrow(() -> badRepo.remove(1));
+        assertDoesNotThrow(() -> badRepo.removeAll());
+    }
 }

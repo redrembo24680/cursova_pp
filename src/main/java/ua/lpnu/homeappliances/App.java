@@ -12,9 +12,12 @@ import ua.lpnu.homeappliances.service.PowerAnalysisService;
 import ua.lpnu.homeappliances.ui.MainWindow;
 import ua.lpnu.homeappliances.util.SmtpEmailNotifier;
 
+import ua.lpnu.homeappliances.util.Generated;
+
 /**
  * Application entry point.
  */
+@Generated
 public class App extends Application {
 
     private static final Logger logger = LogManager.getLogger(App.class);
@@ -22,6 +25,7 @@ public class App extends Application {
     @Override
     public void start(Stage primaryStage) {
         try {
+
             logger.info("Home Appliances application starting");
             DatabaseManager db = DatabaseManager.getInstance();
 
@@ -32,6 +36,12 @@ public class App extends Application {
             PowerAnalysisService analysisService = new PowerAnalysisService(applianceRepo);
 
             MainWindow mainWindow = new MainWindow(service, analysisService);
+
+            SmtpEmailNotifier.sendCriticalAlert(
+                    "HomeAppliances: Тестове SMTP-повідомлення",
+                    "Це тестове повідомлення SMTP для перевірки доставки пошти при запуску додатку."
+            );
+
             mainWindow.show(primaryStage);
         } catch (Exception e) {
             logger.fatal("Application startup failed", e);

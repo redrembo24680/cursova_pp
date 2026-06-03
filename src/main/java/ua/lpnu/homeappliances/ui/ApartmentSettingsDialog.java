@@ -8,10 +8,13 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import ua.lpnu.homeappliances.model.Apartment;
 
+import ua.lpnu.homeappliances.util.Generated;
+
 /**
  * Dialog for editing apartment circuit-breaker power limit.
  * Returns the new maximum power value in Watts.
  */
+@Generated
 public class ApartmentSettingsDialog extends Dialog<Double> {
 
     public ApartmentSettingsDialog(Apartment apartment) {

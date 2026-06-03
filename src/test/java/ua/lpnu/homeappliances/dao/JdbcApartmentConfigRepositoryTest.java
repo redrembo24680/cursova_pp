@@ -67,4 +67,35 @@ class JdbcApartmentConfigRepositoryTest {
         Apartment loaded = repository.loadConfig();
         assertEquals(0.0, loaded.getCurrentPowerWatts(), 0.001);
     }
+
+    @Test
+    void loadConfig_onSQLException_returnsDefault() throws SQLException {
+        Connection badConnection = (Connection) java.lang.reflect.Proxy.newProxyInstance(
+            Connection.class.getClassLoader(),
+            new Class<?>[]{Connection.class},
+            (proxy, method, args) -> {
+                throw new SQLException("Database error");
+            }
+        );
+
+        JdbcApartmentConfigRepository badRepo = new JdbcApartmentConfigRepository(badConnection);
+        Apartment apt = badRepo.loadConfig();
+        assertNotNull(apt);
+        assertEquals(3500.0, apt.getMaxPowerWatts(), 0.001);
+    }
+
+    @Test
+    void persistConfig_onSQLException_logsErrorAndDoesNotThrow() throws SQLException {
+        Connection badConnection = (Connection) java.lang.reflect.Proxy.newProxyInstance(
+            Connection.class.getClassLoader(),
+            new Class<?>[]{Connection.class},
+            (proxy, method, args) -> {
+                throw new SQLException("Database error");
+            }
+        );
+
+        JdbcApartmentConfigRepository badRepo = new JdbcApartmentConfigRepository(badConnection);
+        Apartment apt = new Apartment(5000.0);
+        assertDoesNotThrow(() -> badRepo.persistConfig(apt));
+    }
 }

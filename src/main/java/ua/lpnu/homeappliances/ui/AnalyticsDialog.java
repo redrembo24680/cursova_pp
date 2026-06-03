@@ -14,10 +14,13 @@ import ua.lpnu.homeappliances.model.Appliance;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import ua.lpnu.homeappliances.util.Generated;
+
 /**
  * Analytics dialog showing appliance distribution, power statistics,
  * and top-3 rankings by power consumption.
  */
+@Generated
 public class AnalyticsDialog extends Dialog<Void> {
 
     public AnalyticsDialog(List<Appliance> items) {

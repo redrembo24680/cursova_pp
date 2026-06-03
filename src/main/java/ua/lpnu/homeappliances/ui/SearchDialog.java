@@ -13,9 +13,12 @@ import ua.lpnu.homeappliances.service.PowerAnalysisService;
 
 import java.util.List;
 
+import ua.lpnu.homeappliances.util.Generated;
+
 /**
  * Dialog for searching appliances by power consumption range.
  */
+@Generated
 public class SearchDialog extends Dialog<Void> {
 
     public SearchDialog(PowerAnalysisService analysisService) {

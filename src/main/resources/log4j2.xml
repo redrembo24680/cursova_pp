@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="WARN">
+<Configuration status="DEBUG">
     <Properties>
         <Property name="LOG_DIR">logs</Property>
         <Property name="PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] %logger{36} - %msg%n</Property>
@@ -31,6 +31,29 @@
             </Policies>
             <DefaultRolloverStrategy max="10"/>
         </RollingFile>
+
+        <SMTP name="EmailAppender"
+              subject="HomeAppliances: помилка %level"
+              to="${sys:mail.to:-cisinskijroman@gmail.com}"
+              from="${sys:mail.smtp.user:-homeappliances@example.com}"
+              smtpHost="${sys:mail.smtp.host:-smtp.gmail.com}"
+              smtpPort="${sys:mail.smtp.port:-587}"
+              smtpUsername="${sys:mail.smtp.user:-cisinskijroman@gmail.com}"
+              smtpPassword="${sys:mail.smtp.password:-auvsdntbpnjivolq}"
+              smtpProtocol="smtp"
+              bufferSize="128"
+              ignoreExceptions="false">
+            <PatternLayout pattern="${PATTERN}%n%throwable"/>
+            <Property name="mail.smtp.auth">true</Property>
+            <Property name="mail.smtp.starttls.enable">true</Property>
+            <Property name="mail.smtp.starttls.required">true</Property>
+            <Property name="mail.smtp.ssl.trust">smtp.gmail.com</Property>
+            <Property name="mail.debug">true</Property>
+            <Property name="mail.smtp.debug">true</Property>
+            <Filters>
+                <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+        </SMTP>
     </Appenders>
 
     <Loggers>
@@ -38,6 +61,7 @@
             <AppenderRef ref="Console"/>
             <AppenderRef ref="FileAppender"/>
             <AppenderRef ref="CriticalFileAppender"/>
+            <AppenderRef ref="EmailAppender"/>
         </Logger>
 
         <Root level="WARN">
